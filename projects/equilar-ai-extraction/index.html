@@ -74,8 +74,8 @@
                 <h2 id="problem">Key data was buried in documents built for reading, not for databases</h2>
                 <div class="cs-section-intro">
                     <p>
-                        The required information had to be found in SEC filings and recorded by hand. Every filing was a
-                        research task, and the work had to be done well every time because the results feed a data
+                        The required information had to be located in SEC filings and extracted by hand. Every filing was
+                        its own research task, and the results had to be accurate every time because they feed a data
                         product.
                     </p>
                 </div>
@@ -83,27 +83,27 @@
                 <div class="cs-grid">
                     <div class="cs-card cs-card-center">
                         <h3>Time-consuming research</h3>
-                        <p>Each filing had to be read and searched by hand, and the work had to be repeated for every company.</p>
+                        <p>Each filing had to be read and its data pulled out manually, taking about 30 minutes per company.</p>
                     </div>
                     <div class="cs-card cs-card-center">
                         <h3>Unstructured information</h3>
-                        <p>The relevant details are spread through narrative text and tables. They have no fixed location in a filing.</p>
+                        <p>The relevant details were spread across narrative text and tables instead of clean data fields.</p>
                     </div>
                     <div class="cs-card cs-card-center">
                         <h3>Inconsistent formatting</h3>
-                        <p>Companies present the same kind of information with different layouts, labels, and levels of detail.</p>
+                        <p>Companies presented the same kind of information with different layouts, labels, and levels of detail.</p>
                     </div>
                     <div class="cs-card cs-card-center">
                         <h3>Need for standardized data</h3>
-                        <p>Downstream systems need every company's data in the same shape, whatever the source filing looks like.</p>
+                        <p>Downstream systems needed every company's data in the same shape, regardless of how the filing looked.</p>
                     </div>
                     <div class="cs-card cs-card-center">
-                        <h3>Accuracy is non-negotiable</h3>
-                        <p>Errors flow straight into the product, so quality control is part of the job and can't be skipped.</p>
+                        <h3>Zero tolerance for errors</h3>
+                        <p>Mistakes flowed straight into the product, so quality control was a required part of the job.</p>
                     </div>
                     <div class="cs-card cs-card-center">
                         <h3>Methodology over intuition</h3>
-                        <p>The work depends on applying an established methodology. When corner cases come up, the output must stick to that methodology rather than improvise.</p>
+                        <p>Every result had to follow an established methodology, even in corner cases where improvising would be easier.</p>
                     </div>
                 </div>
             </section>
@@ -175,7 +175,7 @@
 
                 <div class="cs-impl">
                     <article class="cs-card">
-                        <h3>Python Development</h3>
+                        <h3>Python development</h3>
                         <p>
                             I developed the Python application at the center of the extraction workflow. It sends prepared
                             filings for extraction, receives the structured output, and runs validation before any data
@@ -195,7 +195,7 @@
                     </article>
 
                     <article class="cs-card">
-                        <h3>OpenAI API Integration</h3>
+                        <h3>OpenAI API integration</h3>
                         <p>
                             I integrated the OpenAI Responses API as the extraction engine. Each request combines three
                             inputs, and the model does the extraction against them:
@@ -214,7 +214,7 @@
                     </article>
 
                     <article class="cs-card">
-                        <h3>Schema Design</h3>
+                        <h3>Schema design</h3>
                         <p>
                             I designed the structured output schema that standardizes the extracted information.
                             The schema is the contract between the extraction process and the product team: since every
@@ -227,7 +227,7 @@
                     </article>
 
                     <article class="cs-card">
-                        <h3>Testing and Debugging</h3>
+                        <h3>Testing and debugging</h3>
                         <p>
                             I wrote tests and built evaluations that compare extracted output against existing human-collected
                             data. Each round showed where the extraction diverged from the expected results. I debugged
@@ -265,7 +265,7 @@
                             <dt>The challenge</dt>
                             <dd>The same information appears in different places and layouts from one filing to the next.</dd>
                             <dt>In this project</dt>
-                            <dd>Documents are indexed before extraction, and a structured output schema forces every result into one consistent shape.</dd>
+                            <dd>Each filing is indexed so it can be navigated programmatically and only the sections relevant to the extraction are used.</dd>
                         </dl>
                     </div>
                     <div class="cs-card cs-challenge">

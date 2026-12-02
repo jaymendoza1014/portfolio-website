@@ -12,7 +12,7 @@
     padding: 20px;
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: stretch; /* keep all boxes the same height */
     justify-content: center;
     gap: 1rem;
     color: whitesmoke;
@@ -24,7 +24,7 @@
 }
 
 .skill-box {
-    height: 250px;
+    min-height: 250px; /* grows if a box has more skills */
     max-width: 250px;
     min-width: 100px;
     background-color: rgb(109, 127, 109);
