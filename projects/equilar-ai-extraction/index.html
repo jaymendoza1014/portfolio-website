@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>AI-Powered SEC Filing Data Extraction | Jacob Mendoza</title>
+        <meta name="description" content="A Python and OpenAI Responses API workflow that extracts information from SEC filings.">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="../../styles/banner.css">
+        <link rel="stylesheet" href="../../styles/general.css">
+        <link rel="stylesheet" href="../../styles/dark.css">
+        <link rel="stylesheet" href="../../styles/case-study.css">
+    </head>
+    <body class="cs-page">
+
+<!-- top banner (same as homepage, links point back to it) -->
+        <div class="top-banner">
+            <div>Jacob Mendoza</div>
+            <nav class="banner-link" aria-label="Main">
+                <div class="button"><a href="../../index.html#about">About</a></div>
+                <div class="button"><a href="../../index.html#projects">Projects</a></div>
+                <div class="button"><a href="../../index.html#skills">Skills</a></div>
+                <div class="button"><a href="../../index.html#socials">Socials</a></div>
+            </nav>
+        </div>
+
+        <main class="cs">
+
+            <a class="cs-back" href="../../index.html#projects">&larr; Back to projects</a>
+
+<!-- 1. Hero -->
+            <header class="cs-hero">
+                <p class="cs-eyebrow">Professional Experience &middot; Equilar</p>
+                <h1>AI-Powered SEC Filing Data Extraction</h1>
+                <p class="cs-lede">
+                    A Python workflow that uses the OpenAI Responses API to turn information
+                    from SEC filings into validated, structured data. It replaced a manual research process across a
+                    workflow covering 3000+ companies.
+                </p>
+
+                <ul class="cs-tags" aria-label="Technologies">
+                    <li>Python</li>
+                    <li>OpenAI Responses API</li>
+                    <li>Structured Output Schemas</li>
+                    <li>Data Validation &amp; Quality Control</li>
+                    <li>SEC Filings</li>
+                </ul>
+
+                <p class="cs-role">
+                    <strong>My role:</strong> schema design, Python development, API integration, validation logic,
+                    testing, debugging, and quality control. I own the technical extraction process; the code was
+                    delivered to Equilar's product team for product implementation.
+                </p>
+
+                <div class="cs-metrics">
+                    <div class="cs-metric">
+                        <div class="cs-metric-value">100%</div>
+                        <div class="cs-metric-label">reduction in manual data extraction work</div>
+                    </div>
+                    <div class="cs-metric">
+                        <div class="cs-metric-value">3000+</div>
+                        <div class="cs-metric-label">companies covered by the workflow</div>
+                    </div>
+                </div>
+            </header>
+
+<!-- 2. The Problem -->
+            <section class="cs-section" aria-labelledby="problem">
+                <p class="cs-eyebrow">01 &middot; The Problem</p>
+                <h2 id="problem">Key data was buried in documents built for reading, not for databases</h2>
+                <div class="cs-section-intro">
+                    <p>
+                        The required information had to be located in SEC filings and extracted by hand. Every filing was
+                        its own research task, and the results had to be accurate every time because they feed a data
+                        product.
+                    </p>
+                </div>
+
+                <div class="cs-grid">
+                    <div class="cs-card cs-card-center">
+                        <h3>Time-consuming research</h3>
+                        <p>Each filing had to be read and its data pulled out manually, taking about 30 minutes per company.</p>
+                    </div>
+                    <div class="cs-card cs-card-center">
+                        <h3>Unstructured information</h3>
+                        <p>The relevant details were spread across narrative text and tables instead of clean data fields.</p>
+                    </div>
+                    <div class="cs-card cs-card-center">
+                        <h3>Inconsistent formatting</h3>
+                        <p>Companies presented the same kind of information with different layouts, labels, and levels of detail.</p>
+                    </div>
+                    <div class="cs-card cs-card-center">
+                        <h3>Need for standardized data</h3>
+                        <p>Downstream systems needed every company's data in the same shape, regardless of how the filing looked.</p>
+                    </div>
+                    <div class="cs-card cs-card-center">
+                        <h3>Zero tolerance for errors</h3>
+                        <p>Mistakes flowed straight into the product, so quality control was a required part of the job.</p>
+                    </div>
+                    <div class="cs-card cs-card-center">
+                        <h3>Methodology over intuition</h3>
+                        <p>Every result had to follow an established methodology, even in corner cases where improvising would be easier.</p>
+                    </div>
+                </div>
+            </section>
+
+<!-- 3. Technical Architecture -->
+            <section class="cs-section" aria-labelledby="architecture">
+                <p class="cs-eyebrow">02 &middot; Technical Architecture</p>
+                <h2 id="architecture">From filing to structured data</h2>
+                <div class="cs-section-intro">
+                    <p>Select a stage to see what it does.</p>
+                </div>
+
+                <div class="cs-diagram">
+                    <ol class="cs-flow" id="cs-flow">
+                        <li><button type="button" class="cs-node" aria-pressed="true" aria-controls="cs-detail"
+                            data-title="Ingest SEC Filings"
+                            data-desc="Source SEC filings enter the workflow as the raw documents to be processed.">
+                            <span class="cs-node-num">01</span><span class="cs-node-name">Ingest SEC Filings</span>
+                        </button></li>
+                        <li><button type="button" class="cs-node" aria-pressed="false" aria-controls="cs-detail"
+                            data-title="Queue for Processing"
+                            data-desc="An API call adds each document to a queue so filings move through preparation and processing in order.">
+                            <span class="cs-node-num">02</span><span class="cs-node-name">Queue for Processing</span>
+                        </button></li>
+                        <li><button type="button" class="cs-node" aria-pressed="false" aria-controls="cs-detail"
+                            data-title="Index the Document"
+                            data-desc="The document is indexed so the model can digest it efficiently, which keeps extraction cost-efficient.">
+                            <span class="cs-node-num">03</span><span class="cs-node-name">Index the Document</span>
+                        </button></li>
+                        <li><button type="button" class="cs-node" aria-pressed="false" aria-controls="cs-detail"
+                            data-title="OpenAI Responses API"
+                            data-desc="The extraction methodology (as the prompt), the structured output schema, and the indexed document are sent together. The model returns the extracted information in the schema's shape.">
+                            <span class="cs-node-num">04</span><span class="cs-node-name">OpenAI Responses API</span>
+                        </button></li>
+                        <li><button type="button" class="cs-node" aria-pressed="false" aria-controls="cs-detail"
+                            data-title="Schema &amp; Python Validation"
+                            data-desc="Output is checked for the standardized structure, and Python validations run the calculations to confirm related values reconcile. If they don't, the output goes back to the model for a second look.">
+                            <span class="cs-node-num">05</span><span class="cs-node-name">Schema &amp; Python Validation</span>
+                            <span class="cs-loop-badge" aria-label="Includes a re-check loop back to stage 4">&#8634; re-check</span>
+                        </button></li>
+                        <li><button type="button" class="cs-node" aria-pressed="false" aria-controls="cs-detail"
+                            data-title="Filtering &amp; Quality Control"
+                            data-desc="Out-of-scope items are excluded according to the methodology. Outliers are flagged and manually verified against the original SEC filing.">
+                            <span class="cs-node-num">06</span><span class="cs-node-name">Filtering &amp; QC</span>
+                        </button></li>
+                        <li><button type="button" class="cs-node" aria-pressed="false" aria-controls="cs-detail"
+                            data-title="Structured Output"
+                            data-desc="Standardized, validated output in a predictable shape, ready for downstream product integration.">
+                            <span class="cs-node-num">07</span><span class="cs-node-name">Structured Output</span>
+                        </button></li>
+                    </ol>
+
+                    <div class="cs-detail" id="cs-detail" aria-live="polite">
+                        <h3>Ingest SEC Filings</h3>
+                        <p>Source SEC filings enter the workflow as the raw documents to be processed.</p>
+                    </div>
+
+                    <p class="cs-note">
+                        Illustrative representation of the generalized workflow. It is not a reproduction of Equilar's
+                        proprietary production architecture.
+                    </p>
+                </div>
+            </section>
+
+<!-- 4. Technical Implementation -->
+            <section class="cs-section" aria-labelledby="implementation">
+                <p class="cs-eyebrow">03 &middot; Technical Implementation</p>
+                <h2 id="implementation">What I built</h2>
+
+                <div class="cs-impl">
+                    <article class="cs-card">
+                        <h3>Python development</h3>
+                        <p>
+                            I developed the Python application at the center of the extraction workflow. It sends prepared
+                            filings for extraction, receives the structured output, and runs validation before any data
+                            moves forward.
+                        </p>
+                        <p>
+                            A key design decision was dividing the work between the model and the code. LLMs are strong at
+                            reading and interpreting unstructured text but unreliable at certain calculations. I identified
+                            the calculations the model couldn't handle reliably for this application and implemented them as
+                            deterministic Python logic.
+                        </p>
+                        <div class="cs-callout">
+                            <strong>Self-correction loop:</strong> validations perform calculations to confirm that related
+                            extracted values reconcile. When they don't, the output goes back to the model for a second
+                            look instead of moving downstream.
+                        </div>
+                    </article>
+
+                    <article class="cs-card">
+                        <h3>OpenAI API integration</h3>
+                        <p>
+                            I integrated the OpenAI Responses API as the extraction engine. Each request combines three
+                            inputs, and the model does the extraction against them:
+                        </p>
+                        <ul class="cs-chips" aria-label="Request inputs">
+                            <li>Extraction methodology (prompt)</li>
+                            <li class="cs-chip-sep" aria-hidden="true">+</li>
+                            <li>Structured output schema</li>
+                            <li class="cs-chip-sep" aria-hidden="true">+</li>
+                            <li>Indexed document</li>
+                        </ul>
+                        <p>
+                            Because the methodology is the prompt, the model applies the same rules a human researcher
+                            follows, so its answers stay grounded in the methodology rather than in its own judgment.
+                        </p>
+                    </article>
+
+                    <article class="cs-card">
+                        <h3>Schema design</h3>
+                        <p>
+                            I designed the structured output schema that standardizes the extracted information.
+                            The schema is the contract between the extraction process and the product team: since every
+                            result has the same shape, the team knows exactly where each value belongs in the database.
+                        </p>
+                        <p>
+                            The organization and shape of the data are essential to keeping an automated process accurate.
+                            A well-defined schema makes outputs predictable, easy to validate, and safe to load downstream.
+                        </p>
+                    </article>
+
+                    <article class="cs-card">
+                        <h3>Testing and debugging</h3>
+                        <p>
+                            I wrote tests and built evaluations that compare extracted output against existing human-collected
+                            data. Each round showed where the extraction diverged from the expected results. I debugged
+                            those cases, refined the workflow, and ran the evaluation again, repeating until overall accuracy
+                            was sufficient for production.
+                        </p>
+                        <ul class="cs-chips" aria-label="Evaluation loop">
+                            <li>Extract</li>
+                            <li class="cs-chip-sep" aria-hidden="true">&rarr;</li>
+                            <li>Compare to human data</li>
+                            <li class="cs-chip-sep" aria-hidden="true">&rarr;</li>
+                            <li>Debug &amp; refine</li>
+                            <li class="cs-chip-sep" aria-hidden="true">&#8634;</li>
+                            <li>Repeat until accurate</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+<!-- 5. Engineering Challenges -->
+            <section class="cs-section" aria-labelledby="challenges">
+                <p class="cs-eyebrow">04 &middot; Engineering Challenges</p>
+                <h2 id="challenges">Making LLM extraction reliable</h2>
+                <div class="cs-section-intro">
+                    <p>
+                        These challenges are common to LLM-powered extraction systems. Under each one, "In this project"
+                        describes only the approach covered on this page. Proprietary specifics are left out.
+                    </p>
+                </div>
+
+                <div class="cs-grid cs-grid-2">
+                    <div class="cs-card cs-challenge">
+                        <h3>Inconsistent document formats</h3>
+                        <dl>
+                            <dt>The challenge</dt>
+                            <dd>The same information appears in different places and layouts from one filing to the next.</dd>
+                            <dt>In this project</dt>
+                            <dd>Each filing is indexed so it can be navigated programmatically and only the sections relevant to the extraction are used.</dd>
+                        </dl>
+                    </div>
+                    <div class="cs-card cs-challenge">
+                        <h3>Consistency across filings</h3>
+                        <dl>
+                            <dt>The challenge</dt>
+                            <dd>A model can interpret similar situations differently across documents.</dd>
+                            <dt>In this project</dt>
+                            <dd>The extraction methodology is supplied as the prompt, so every filing is processed under the same rules.</dd>
+                        </dl>
+                    </div>
+                    <div class="cs-card cs-challenge">
+                        <h3>Irrelevant or ambiguous items</h3>
+                        <dl>
+                            <dt>The challenge</dt>
+                            <dd>Filings contain plenty of related information, and not all of it belongs in the dataset.</dd>
+                            <dt>In this project</dt>
+                            <dd>A filtering step, guided by the methodology, excludes out-of-scope items before data moves downstream.</dd>
+                        </dl>
+                    </div>
+                    <div class="cs-card cs-challenge">
+                        <h3>Catching inaccurate outputs</h3>
+                        <dl>
+                            <dt>The challenge</dt>
+                            <dd>LLM output can look plausible and still be wrong.</dd>
+                            <dt>In this project</dt>
+                            <dd>Python validations check that values reconcile and send failures back to the model. Quality control identifies outliers.</dd>
+                        </dl>
+                    </div>
+                    <div class="cs-card cs-challenge">
+                        <h3>Automation vs. human QA</h3>
+                        <dl>
+                            <dt>The challenge</dt>
+                            <dd>Full automation risks silent errors, but reviewing everything by hand defeats the purpose.</dd>
+                            <dt>In this project</dt>
+                            <dd>Extraction is fully automated. Human review targets only flagged outliers, which are verified against the original filing.</dd>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+
+<!-- 6. Results -->
+            <section class="cs-section" aria-labelledby="results">
+                <p class="cs-eyebrow">05 &middot; Results &amp; Business Impact</p>
+                <h2 id="results">From manual research to a production workflow</h2>
+
+                <div class="cs-metrics">
+                    <div class="cs-metric">
+                        <div class="cs-metric-value">100%</div>
+                        <div class="cs-metric-label">reduction in manual data extraction work</div>
+                    </div>
+                    <div class="cs-metric">
+                        <div class="cs-metric-value">3000+</div>
+                        <div class="cs-metric-label">companies covered by the workflow</div>
+                    </div>
+                    <div class="cs-metric">
+                        <div class="cs-metric-value">Production</div>
+                        <div class="cs-metric-label">progressed from development and testing to product implementation</div>
+                    </div>
+                    <div class="cs-metric">
+                        <div class="cs-metric-value">Targeted QC</div>
+                        <div class="cs-metric-label">human review focused on flagged outliers instead of manual re-extraction</div>
+                    </div>
+                </div>
+
+                <p class="cs-results-summary">
+                    The workflow removed the need to research and enter this data by hand. Human effort now goes
+                    to verifying outliers against the original filings rather than to data entry.
+                </p>
+            </section>
+
+<!-- 7. Reflection -->
+            <section class="cs-section" aria-labelledby="reflection">
+                <p class="cs-eyebrow">06 &middot; Reflection</p>
+                <h2 id="reflection">What I took away</h2>
+
+                <ul class="cs-takeaways">
+                    <li>
+                        <strong>Practical LLM applications are mostly engineering.</strong>
+                        The model call is one step. Most of the work went into preparing inputs, constraining outputs, and
+                        deciding what the model should and shouldn't be trusted to do.
+                    </li>
+                    <li>
+                        <strong>Structure is what makes extraction reliable.</strong>
+                        A well-designed schema turns free-form model output into data that can be validated, compared, and
+                        loaded with confidence.
+                    </li>
+                    <li>
+                        <strong>Evaluate against ground truth, then iterate.</strong>
+                        Comparing output to existing human data gave a concrete measure of accuracy and a clear signal for
+                        what to fix next.
+                    </li>
+                    <li>
+                        <strong>Start from the business requirements.</strong>
+                        Encoding an established methodology and a downstream data contract into the workflow is what made
+                        the output usable by the product team.
+                    </li>
+                    <li>
+                        <strong>Human validation still matters in production.</strong>
+                        Automation removed the manual extraction work. Targeted human review of outliers protects accuracy.
+                    </li>
+                </ul>
+            </section>
+
+            <footer class="cs-footer">
+                <p class="cs-disclaimer">
+                    Developed as part of my professional work at Equilar. Source code and proprietary implementation
+                    details are not publicly available.
+                </p>
+                <a class="cs-back" style="margin: 0;" href="../../index.html#projects">&larr; Back to projects</a>
+            </footer>
+        </main>
+
+        <script>
+            (function () {
+                var flow = document.getElementById("cs-flow");
+                var detail = document.getElementById("cs-detail");
+                if (!flow || !detail) return;
+                var nodes = flow.querySelectorAll(".cs-node");
+                var title = detail.querySelector("h3");
+                var desc = detail.querySelector("p");
+
+                function select(node) {
+                    nodes.forEach(function (n) { n.setAttribute("aria-pressed", n === node ? "true" : "false"); });
+                    title.textContent = node.dataset.title;
+                    desc.textContent = node.dataset.desc;
+                }
+
+                nodes.forEach(function (node, i) {
+                    node.addEventListener("click", function () { select(node); });
+                    node.addEventListener("keydown", function (e) {
+                        var next = null;
+                        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = nodes[Math.min(i + 1, nodes.length - 1)];
+                        if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = nodes[Math.max(i - 1, 0)];
+                        if (next) { e.preventDefault(); next.focus(); select(next); }
+                    });
+                });
+            })();
+        </script>
+    </body>
+</html>

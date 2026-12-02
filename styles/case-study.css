@@ -1,0 +1,408 @@
+/* Project detail pages. Loaded after dark.css; reuses its color tokens.
+   Everything is scoped under .cs-page so the homepage is unaffected.
+
+   Size scale (keep new rules on it):
+     label 12px (uppercase)  ·  small 14px  ·  body 16px  ·  lede 18px
+     card heading 16px       ·  box padding 24px  ·  grid gap 16px          */
+
+.cs-page {
+    --font-display: "Special Gothic Expanded One", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --fs-label: 12px;
+    --fs-small: 14px;
+    --fs-body: 16px;
+    --fs-lede: 18px;
+    --pad: 24px;
+    --gap: 16px;
+    --radius: 10px;
+    --gutter: 24px;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.65;
+}
+
+.cs-page p {
+    padding-left: 0;
+    padding-right: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    margin: 0 0 14px;
+}
+
+.cs {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 110px var(--gutter) 0;
+    box-sizing: border-box;
+}
+
+.cs *, .cs *::before, .cs *::after { box-sizing: border-box; }
+
+.cs a { color: var(--accent-strong); }
+.cs a:hover { text-decoration: underline; }
+.cs :focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 3px; border-radius: 4px; }
+
+.cs-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-small);
+    color: var(--text-muted) !important;
+    margin-bottom: 36px;
+}
+.cs-back:hover { color: var(--accent-strong) !important; text-decoration: none !important; }
+
+/* ---------- Shared type ---------- */
+.cs-eyebrow {
+    font-family: var(--font-display);
+    font-size: var(--fs-label) !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+}
+
+.cs h1, .cs h2, .cs h3 {
+    font-family: var(--font-display);
+    font-weight: normal;
+    color: var(--text);
+    line-height: 1.3;
+    margin: 0;
+}
+.cs h1 { font-size: clamp(26px, 4.2vw, 40px); margin-bottom: 18px; }
+.cs h2 { font-size: clamp(20px, 2.6vw, 26px); margin-bottom: 18px; }
+.cs h3 { font-size: var(--fs-body); margin-bottom: 10px; color: var(--accent-strong); }
+
+.cs-page .cs-lede { font-size: var(--fs-lede); color: var(--text-muted); max-width: 720px; }
+
+.cs-section {
+    padding: 64px 0;
+    border-top: 1px solid var(--border);
+}
+.cs-section-intro { max-width: 720px; }
+
+/* ---------- Hero ---------- */
+.cs-hero { padding-bottom: 56px; }
+
+.cs-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+}
+.cs-tags li {
+    font-size: var(--fs-small);
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+}
+
+.cs-page .cs-role {
+    margin-top: 22px;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+.cs-role strong { color: var(--text); font-weight: 600; }
+
+/* ---------- Boxes: shared sizing ---------- */
+.cs-card,
+.cs-metric {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--pad);
+}
+.cs-card p:last-child { margin-bottom: 0; }
+
+/* ---------- Metric cards (hero + results) ---------- */
+.cs-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-top: 36px;
+}
+.cs-metric {
+    border-top: 3px solid var(--accent);
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}
+.cs-metric-value {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 3.4vw, 34px);
+    color: var(--accent-strong);
+    line-height: 1.15;
+}
+.cs-metric-label {
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.cs-results-summary {
+    max-width: 720px;
+    margin: 28px auto 0 !important;
+    text-align: center;
+}
+
+/* ---------- Card grids ---------- */
+.cs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-top: 28px;
+}
+.cs-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* odd card out spans the full row so the grid never ends ragged */
+.cs-grid-2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* short boxes: content centered */
+.cs-card-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* ---------- Architecture diagram ---------- */
+.cs-diagram {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--pad);
+}
+
+.cs-flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cs-flow li { position: relative; }
+
+/* connector between steps */
+.cs-flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -16px;
+    width: 14px;
+    height: 2px;
+    background: var(--border);
+}
+
+.cs-node {
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.cs-node:hover { border-color: var(--accent); }
+.cs-node[aria-pressed="true"] {
+    border-color: var(--accent-strong);
+    background: #222b37;
+}
+
+.cs-node-num {
+    font-family: var(--font-display);
+    font-size: var(--fs-label);
+    color: var(--accent);
+}
+.cs-node-name { font-weight: 600; }
+
+.cs-loop-badge {
+    font-size: var(--fs-label);
+    color: var(--accent-strong);
+    border: 1px dashed var(--accent);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.cs-detail {
+    margin-top: var(--pad);
+    padding: 20px var(--pad);
+    border-left: 3px solid var(--accent);
+    background: var(--surface-raised);
+    border-radius: 0 8px 8px 0;
+    min-height: 100px;
+}
+.cs-detail h3 { margin-bottom: 6px; }
+.cs-page .cs-detail p { margin: 0; }
+
+.cs-page .cs-note {
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+    margin: 16px 0 0;
+    font-style: italic;
+    text-align: center;
+}
+
+/* ---------- Implementation ---------- */
+.cs-impl {
+    display: grid;
+    gap: var(--gap);
+    margin-top: 28px;
+}
+
+.cs-callout {
+    margin-top: 16px;
+    padding: 16px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+}
+.cs-callout strong { color: var(--text); font-weight: 600; }
+
+/* inline mini flow (request inputs, eval loop) */
+.cs-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+    font-size: var(--fs-small);
+}
+.cs-chips:last-child { margin-bottom: 0; }
+.cs-chips li {
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+.cs-chips li.cs-chip-sep {
+    background: none;
+    border: none;
+    padding: 0 2px;
+    color: var(--accent);
+}
+
+/* ---------- Challenges ---------- */
+.cs-challenge dl { margin: 0; }
+.cs-challenge dt {
+    font-size: var(--fs-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 14px;
+}
+.cs-challenge dt:first-child { margin-top: 0; }
+.cs-challenge dd {
+    margin: 4px 0 0;
+    color: var(--text-muted);
+}
+
+/* ---------- Reflection ---------- */
+.cs-takeaways {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: grid;
+    gap: var(--gap);
+}
+.cs-takeaways li {
+    padding: 20px var(--pad);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
+    color: var(--text-muted);
+}
+.cs-takeaways strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 4px; }
+
+/* ---------- Footer ---------- */
+.cs-footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gap);
+}
+.cs-page .cs-disclaimer {
+    font-size: var(--fs-small);
+    color: var(--text-muted);
+    margin: 0;
+    max-width: 560px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .cs-flow {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .cs-flow li:not(:last-child)::after {
+        top: auto;
+        bottom: -14px;
+        right: auto;
+        left: 50%;
+        width: 2px;
+        height: 14px;
+    }
+    .cs-node {
+        min-height: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 700px) {
+    .cs-page { --gutter: 16px; --pad: 20px; --fs-lede: 16px; }
+    .cs { padding-top: 92px; }
+    .cs-section { padding: 48px 0; }
+
+    /* the shared banner uses fixed desktop padding; tighten it on this page only */
+    .cs-page .top-banner { padding: 0 16px; font-size: 14px; }
+    .cs-page .banner-link { margin-right: 0; gap: 4px; }
+    .cs-page .button a { padding: 8px; }
+}
+
+@media (max-width: 600px) {
+    .cs-grid,
+    .cs-grid-2,
+    .cs-metrics { grid-template-columns: 1fr; }
+    .cs-metric { min-height: 120px; }
+}
+
+@media (max-width: 480px) {
+    .cs-page .top-banner > div:first-child { display: none; }
+    .cs-page .top-banner { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-node { transition: none; }
+}
